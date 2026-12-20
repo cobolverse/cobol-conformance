@@ -1,0 +1,7 @@
+{
+  "id": "T3-080",
+  "tier": 3,
+  "feature": "PERFORM VARYING loop and ADD",
+  "program-id": "CONF0080",
+  "notes": "Sum 1..10."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "T3-060",
+  "tier": 3,
+  "feature": "MOVE and IF/ELSE/END-IF",
+  "program-id": "CONF0060",
+  "notes": "Basic conditional."
+}

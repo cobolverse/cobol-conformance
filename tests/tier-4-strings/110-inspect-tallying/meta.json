@@ -1,0 +1,7 @@
+{
+  "id": "T4-110",
+  "tier": 4,
+  "feature": "INSPECT TALLYING FOR ALL",
+  "program-id": "CONF0110",
+  "notes": "Count the letter 'a' in 'banana' -> 3."
+}

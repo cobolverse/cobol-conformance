@@ -1,0 +1,7 @@
+{
+  "id": "T1-010",
+  "tier": 1,
+  "feature": "DISPLAY of a string literal",
+  "program-id": "CONF0010",
+  "notes": "Baseline: every COBOL compiler must do this."
+}

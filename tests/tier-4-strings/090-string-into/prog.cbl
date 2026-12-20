@@ -1,0 +1,13 @@
+      * 090-string-into (tier 4)
+      * STRING ... DELIMITED BY SIZE ... INTO
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CONF0090.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       77 WS-OUT PIC X(20) VALUE SPACES.
+       PROCEDURE DIVISION.
+       MAIN.
+           STRING "Hello, " DELIMITED BY SIZE
+      -      "World!" DELIMITED BY SIZE INTO WS-OUT
+           DISPLAY WS-OUT
+           STOP RUN.

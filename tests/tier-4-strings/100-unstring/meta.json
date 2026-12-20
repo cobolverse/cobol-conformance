@@ -1,0 +1,7 @@
+{
+  "id": "T4-100",
+  "tier": 4,
+  "feature": "UNSTRING ... DELIMITED BY SPACE ... INTO",
+  "program-id": "CONF0100",
+  "notes": "Split 'one two' into two PIC X(5) fields."
+}

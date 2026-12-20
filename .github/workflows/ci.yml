@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  conformance-gnucobol:
+    # The reference compiler: the seed suite must pass 100% here, so this
+    # job runs --strict and fails the build if it does not.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GnuCOBOL
+        run: sudo apt-get update && sudo apt-get install -y gnucobol
+      - name: Toolchain summary
+        run: cobc --version | head -1 && python --version
+      - name: Run the suite (strict)
+        run: python runner/conform.py --compiler gnucobol --strict --matrix -v
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-gnucobol
+          path: results/
+
+  conformance-cobol2rust:
+    # cobol2rust is measured, not gated: its failures are conformance data.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Fetch cobol2rust
+        uses: actions/checkout@v4
+        with:
+          repository: cobolverse/cobol2rust
+          path: cobol2rust
+      - name: Run the suite
+        env:
+          COBOL2RUST: ${{ github.workspace }}/cobol2rust/cobol2rust.py
+        run: python runner/conform.py --compiler cobol2rust --matrix -v
+      - name: Show matrix
+        run: cat results/matrix.md
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-cobol2rust
+          path: results/

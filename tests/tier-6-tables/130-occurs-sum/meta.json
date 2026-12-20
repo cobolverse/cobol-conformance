@@ -1,0 +1,7 @@
+{
+  "id": "T6-130",
+  "tier": 6,
+  "feature": "OCCURS table with subscripted ADD in a loop",
+  "program-id": "CONF0130",
+  "notes": "Numeric WORKING-STORAGE defaults to zero (GnuCOBOL behavior)."
+}

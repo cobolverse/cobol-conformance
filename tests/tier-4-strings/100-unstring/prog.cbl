@@ -1,0 +1,15 @@
+      * 100-unstring (tier 4)
+      * UNSTRING ... DELIMITED BY SPACE ... INTO
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CONF0100.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       77 WS-IN PIC X(10) VALUE SPACES.
+       77 WS-A PIC X(5) VALUE SPACES.
+       77 WS-B PIC X(5) VALUE SPACES.
+       PROCEDURE DIVISION.
+       MAIN.
+           MOVE "one two" TO WS-IN
+           UNSTRING WS-IN DELIMITED BY SPACE INTO WS-A WS-B
+           DISPLAY WS-A WS-B
+           STOP RUN.

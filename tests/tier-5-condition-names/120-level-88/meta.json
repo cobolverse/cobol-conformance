@@ -1,0 +1,7 @@
+{
+  "id": "T5-120",
+  "tier": 5,
+  "feature": "LEVEL 88 condition name with VALUE",
+  "program-id": "CONF0120",
+  "notes": "Regression seed: cobol2rust fixed SET/88 handling in Dec 2026."
+}

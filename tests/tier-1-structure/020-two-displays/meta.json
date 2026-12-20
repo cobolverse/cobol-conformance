@@ -1,0 +1,7 @@
+{
+  "id": "T1-020",
+  "tier": 1,
+  "feature": "Multiple DISPLAY statements",
+  "program-id": "CONF0020",
+  "notes": "Structure: sequential statements, STOP RUN."
+}

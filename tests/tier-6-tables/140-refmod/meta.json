@@ -1,0 +1,7 @@
+{
+  "id": "T6-140",
+  "tier": 6,
+  "feature": "Reference modification X(start:length)",
+  "program-id": "CONF0140",
+  "notes": "Extract the year from a YYYYMMDD field."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "T4-090",
+  "tier": 4,
+  "feature": "STRING ... DELIMITED BY SIZE ... INTO",
+  "program-id": "CONF0090",
+  "notes": "Fixed-format continuation on line 2 (dash in column 7)."
+}

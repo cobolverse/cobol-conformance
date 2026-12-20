@@ -1,0 +1,7 @@
+{
+  "id": "T2-030",
+  "tier": 2,
+  "feature": "PIC 9 with VALUE; numeric DISPLAY",
+  "program-id": "CONF0030",
+  "notes": "Unsigned numeric displays zero-filled."
+}

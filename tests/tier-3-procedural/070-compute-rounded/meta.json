@@ -1,0 +1,7 @@
+{
+  "id": "T3-070",
+  "tier": 3,
+  "feature": "COMPUTE with ROUNDED",
+  "program-id": "CONF0070",
+  "notes": "10/3 = 3.33 -> ROUNDED -> 3."
+}
