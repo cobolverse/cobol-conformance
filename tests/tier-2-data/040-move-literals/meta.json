@@ -1,7 +1,7 @@
 {
   "id": "T2-040",
   "tier": 2,
-  "feature": "MOVE literal to PIC X and PIC A; padding",
+  "feature": "MOVE literal to PIC X; padding",
   "program-id": "CONF0040",
   "notes": "MOVE pads the receiver; DISPLAY concatenates fields."
 }

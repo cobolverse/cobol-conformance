@@ -8,6 +8,6 @@
        77 WS-B PIC 9(3) VALUE 0.
        PROCEDURE DIVISION.
        MAIN.
-           COMPUTE WS-B = WS-A / 3 ROUNDED
+           COMPUTE WS-B ROUNDED = WS-A / 3
            DISPLAY WS-B
            STOP RUN.

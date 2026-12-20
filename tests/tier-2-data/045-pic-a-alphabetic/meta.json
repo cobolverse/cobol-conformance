@@ -1,0 +1,7 @@
+{
+  "id": "T2-045",
+  "tier": 2,
+  "feature": "PIC A alphabetic item; MOVE and DISPLAY",
+  "program-id": "CONF0045",
+  "notes": "Alphabetic PIC. Known cobol2rust gap: 'malformed PIC clause' (found by this suite 2026-12-20)."
+}

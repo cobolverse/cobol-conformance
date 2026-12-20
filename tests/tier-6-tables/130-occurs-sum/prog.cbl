@@ -11,6 +11,7 @@
        PROCEDURE DIVISION.
        MAIN.
            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5
+               MOVE WS-I TO WS-ELM(WS-I)
                ADD WS-ELM(WS-I) TO WS-SUM
            END-PERFORM
            DISPLAY WS-SUM
