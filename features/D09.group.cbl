@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. D09-GROUP.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 T.
+          05 E PIC 9(2) OCCURS 3 TIMES.
+       PROCEDURE DIVISION.
+           MOVE "010203" TO T.
+           ADD 10 TO E(2).
+           DISPLAY T.
+           STOP RUN.

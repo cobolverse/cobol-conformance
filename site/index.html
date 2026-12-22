@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COBOL compiler conformance scoreboard</title>
+<meta name="description" content="{{PROBES}} small COBOL programs, run through {{NCOMPILERS}} compilers: which feature works where, and what goes wrong when it doesn't.">
+<meta property="og:title" content="COBOL compiler conformance scoreboard">
+<meta property="og:description" content="{{PROBES}} small COBOL programs, run through {{NCOMPILERS}} compilers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cobolverse.github.io/cobol-conformance/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav><a href="https://cobolverse.github.io/">Cobolverse</a><a href="https://github.com/cobolverse/cobol-conformance">Source on GitHub</a></nav>
+  <h1>COBOL compiler conformance</h1>
+  <p>{{PROBES}} small programs, each testing one COBOL feature, run through {{NCOMPILERS}} compilers. The number is how many print the right answer.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Scoreboard">{{BOARD}}</div>
+  <p class="date">Last run {{DATE}}, and again every night. Vendor counts syntax outside the standard, or since removed from it.</p>
+</header>
+<main>
+<section id="features">
+  <h2>Every feature</h2>
+  <p>All {{NCOMPILERS}} compilers pass {{EVERYONE}} of the {{PROBES}}. Refusing a program is honest: the compiler says what it can’t do. A wrong result is worse, because nothing tells you. There are {{SILENT}} of those below. Open a row for the program and what each compiler did with it.</p>
+  <ul class="legend">
+    <li><i class="pass"></i>Prints the expected output</li>
+    <li><i class="wrong"></i>Runs, but the result is wrong</li>
+    <li><i class="broken"></i>The compiler or the program breaks</li>
+    <li><i class="refused"></i>Refused, with a message</li>
+  </ul>
+  <form id="filters" hidden>
+    <label>Find <input type="search" name="q" placeholder="REDEFINES, D07, SORT"></label>
+    <label>Compiler <select name="c"><option value="">Any</option>{{OPTIONS}}</select></label>
+    <label>Result <select name="v"><option value="">Any</option><option value="miss">Not passing</option><option value="bad">Wrong or breaks</option><option value="refused">Refused</option><option value="pass">Passes</option></select></label>
+    <output></output>
+  </form>
+  {{TABLE}}
+</section>
+<section>
+  <h2>The compilers</h2>
+  <ul class="compilers">{{COMPILERS}}</ul>
+</section>
+<section class="prose">
+  <h2>How it is scored</h2>
+  <p>The features are the checklist from a December 2026 audit of what real COBOL programs use. IDs like D12 are the audit’s. Each expected output was written by hand from what the standard says, then checked against GnuCOBOL. Where GnuCOBOL disagrees, the row says why.</p>
+  <p>Every compiler gets the same source. Where the standard leaves the result to the implementor, such as how a signed number is displayed, the probe avoids it. gcobol runs with its IBM, Micro Focus and GNU dialects on, because GnuCOBOL accepts those by default.</p>
+  <p>A probe tests one common form of a feature. Passing it doesn’t prove that every form works.</p>
+  <h3>Not tested</h3>
+  <ul>{{NOT_PROBED}}</ul>
+  <h3>Is a result unfair?</h3>
+  <p>Probes can be wrong too. <a href="https://github.com/cobolverse/cobol-conformance/issues/new">Open an issue</a> with the ID, or change the program in <a href="https://github.com/cobolverse/cobol-conformance/tree/main/features">features/</a>. Everything on this page is also in <a href="data/scoreboard.json">scoreboard.json</a>.</p>
+</section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

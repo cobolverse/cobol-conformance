@@ -1,0 +1,19 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. I09-PROBE.
+       PROCEDURE DIVISION.
+           CALL "SUBI09".
+           CALL "SUBI09".
+           CANCEL "SUBI09".
+           CALL "SUBI09".
+           STOP RUN.
+       END PROGRAM I09-PROBE.
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SUBI09.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 9 VALUE 1.
+       PROCEDURE DIVISION.
+           DISPLAY N.
+           ADD 1 TO N.
+           EXIT PROGRAM.
+       END PROGRAM SUBI09.

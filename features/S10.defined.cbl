@@ -1,0 +1,13 @@
+       >>DEFINE FLAVOR AS 2
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. S10-DEFINED.
+       PROCEDURE DIVISION.
+       >>IF FLAVOR IS DEFINED
+           DISPLAY "FLAVOR".
+       >>END-IF
+       >>IF NO-SUCH-NAME IS DEFINED
+           DISPLAY "WRONG".
+       >>ELSE
+           DISPLAY "NOT DEFINED".
+       >>END-IF
+           STOP RUN.

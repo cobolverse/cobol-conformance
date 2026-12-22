@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. U-MIN-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC S99 VALUE -5.
+       01 N PIC S99.
+       PROCEDURE DIVISION.
+           COMPUTE N = FUNCTION MIN(A 7 3).
+           IF N = -5 DISPLAY "-5".
+           STOP RUN.

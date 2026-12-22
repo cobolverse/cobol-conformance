@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C04-FALSE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9 VALUE 5.
+       PROCEDURE DIVISION.
+           EVALUATE FALSE
+               WHEN A = 5 DISPLAY "NOT FIVE"
+               WHEN A = 6 DISPLAY "NOT SIX"
+           END-EVALUATE.
+           STOP RUN.

@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. D19-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 L PIC X(5) VALUE ALL "-+".
+       01 Z PIC 9(3) VALUE ZERO.
+       01 S PIC X(2) VALUE SPACES.
+       PROCEDURE DIVISION.
+           DISPLAY "[" L "][" Z "][" S "]".
+           STOP RUN.

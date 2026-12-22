@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. M07-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC X(6) VALUE "ABCDEF".
+       01 B PIC X(3).
+       01 I PIC 9 VALUE 2.
+       PROCEDURE DIVISION.
+           MOVE A(I:3) TO B.
+           DISPLAY B " " A(5:).
+           STOP RUN.

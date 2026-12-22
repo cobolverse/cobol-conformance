@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. U-MOD-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 99.
+       PROCEDURE DIVISION.
+           COMPUTE N = FUNCTION MOD(11 5).
+           DISPLAY N.
+           COMPUTE N = FUNCTION MOD(-11 5).
+           DISPLAY N.
+           STOP RUN.

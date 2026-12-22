@@ -9,15 +9,16 @@ on:
 jobs:
   conformance-gnucobol:
     # The reference compiler: the seed suite must pass 100% here, so this
-    # job runs --strict and fails the build if it does not.
-    runs-on: ubuntu-latest
+    # job runs --strict and fails the build if it does not. ubuntu-26.04 has
+    # GnuCOBOL 3.2; "gnucobol" on older images is the 4.0 snapshot.
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install GnuCOBOL
-        run: sudo apt-get update && sudo apt-get install -y gnucobol
+        run: sudo apt-get update && sudo apt-get install -y gnucobol3
       - name: Toolchain summary
         run: cobc --version | head -1 && python --version
       - name: Run the suite (strict)
@@ -43,6 +44,8 @@ jobs:
         with:
           repository: cobolverse/cobol2rust
           path: cobol2rust
+      - name: Build its front end
+        run: cobol2rust/tools/get-cobfront.sh
       - name: Run the suite
         env:
           COBOL2RUST: ${{ github.workspace }}/cobol2rust/cobol2rust.py

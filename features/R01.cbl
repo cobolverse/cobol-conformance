@@ -1,0 +1,6 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. R01-PROBE.
+       PROCEDURE DIVISION.
+           MOVE 7 TO RETURN-CODE.
+           DISPLAY "EXITING".
+           STOP RUN.

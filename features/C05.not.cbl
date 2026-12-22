@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C05-NOT.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9 VALUE 1.
+       PROCEDURE DIVISION.
+           EVALUATE A
+               WHEN NOT 1 DISPLAY "NOT ONE"
+               WHEN NOT 2 DISPLAY "NOT TWO"
+           END-EVALUATE.
+           STOP RUN.

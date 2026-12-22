@@ -1,0 +1,6 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C19-PROBE.
+       PROCEDURE DIVISION.
+           DISPLAY "BEFORE".
+           STOP RUN.
+           DISPLAY "AFTER".

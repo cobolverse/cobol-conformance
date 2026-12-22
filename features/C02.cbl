@@ -1,0 +1,14 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C02-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9 VALUE 5.
+       PROCEDURE DIVISION.
+           IF A = 5 NEXT SENTENCE
+           ELSE DISPLAY "NOT FIVE".
+           DISPLAY "NEXT".
+           IF A = 4 DISPLAY "FOUR"
+           ELSE IF A = 5 DISPLAY "FIVE"
+           ELSE DISPLAY "OTHER".
+           DISPLAY "END".
+           STOP RUN.

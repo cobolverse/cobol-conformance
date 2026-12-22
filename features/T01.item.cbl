@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. T01-ITEM.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 B PIC X(5) VALUE "X-Y-Z".
+       01 D PIC X VALUE "-".
+       01 R PIC X(4) VALUE SPACES.
+       PROCEDURE DIVISION.
+           STRING B DELIMITED BY D INTO R.
+           DISPLAY "[" R "]".
+           STOP RUN.

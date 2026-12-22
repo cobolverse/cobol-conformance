@@ -1,0 +1,13 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. M16-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 X PIC X(5) VALUE "HELLO".
+       LINKAGE SECTION.
+       01 L PIC X(5).
+       PROCEDURE DIVISION.
+           SET ADDRESS OF L TO ADDRESS OF X.
+           DISPLAY L.
+           MOVE "WORLD" TO L.
+           DISPLAY X.
+           STOP RUN.

@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. N04-FLOATING.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC S9(5)V99 VALUE -1234.5.
+       01 E1 PIC ---,--9.99.
+       01 E2 PIC +ZZZZ9.
+       PROCEDURE DIVISION.
+           MOVE A TO E1 E2.
+           DISPLAY "[" E1 "][" E2 "]".
+           STOP RUN.

@@ -1,0 +1,9 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. N05-EDITED.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 E PIC XXBXX/XX0X.
+       PROCEDURE DIVISION.
+           MOVE "ABCDEFG" TO E.
+           DISPLAY "[" E "]".
+           STOP RUN.

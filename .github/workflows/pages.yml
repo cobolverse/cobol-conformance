@@ -1,0 +1,60 @@
+# The scoreboard: run every probe in features/ through every compiler, build
+# the page from the results, publish it.
+#
+# Pull requests build it and keep the page as an artifact. main deploys it.
+# The nightly run picks up whatever landed on the compilers' own main
+# branches that day. --strict fails the run when a compiler is missing or
+# GnuCOBOL, the reference, disagrees with a probe; no other compiler can.
+name: Scoreboard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 7 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install GnuCOBOL 3.2, gcobol 16 and Rust
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gnucobol3 gcobol-16 rustc cargo
+      - name: Build the other compilers
+        run: scripts/get-compilers.sh
+      - name: Run the probes
+        run: python3 runner/features.py --strict --json build/results.json
+      - name: Build the page
+        run: python3 runner/build_site.py build/results.json
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: build/site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

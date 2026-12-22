@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. A06-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9(3) VALUE 100.
+       01 Q PIC 9(3).
+       01 R PIC 9(3).
+       PROCEDURE DIVISION.
+           DIVIDE A BY 7 GIVING Q REMAINDER R.
+           DISPLAY Q " " R.
+           STOP RUN.

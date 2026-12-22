@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. A03-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9(3) VALUE 10.
+       01 B PIC 9(3)V9 VALUE 1.5.
+       PROCEDURE DIVISION.
+           MULTIPLY 3 BY A.
+           MULTIPLY 3 BY B.
+           DISPLAY A " " B.
+           STOP RUN.

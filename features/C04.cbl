@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C04-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9 VALUE 5.
+       PROCEDURE DIVISION.
+           EVALUATE TRUE
+               WHEN A < 3 DISPLAY "SMALL"
+               WHEN A < 6 AND A > 4 DISPLAY "FIVE"
+               WHEN OTHER DISPLAY "BIG"
+           END-EVALUATE.
+           STOP RUN.

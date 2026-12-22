@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. D08-TABLE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 T.
+          05 TX PIC X(6) VALUE "AABBCC".
+          05 TE REDEFINES TX PIC XX OCCURS 3.
+       PROCEDURE DIVISION.
+           DISPLAY TE(2).
+           MOVE "ZZ" TO TE(3).
+           DISPLAY TX.
+           STOP RUN.

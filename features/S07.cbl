@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. S07-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       COPY PRBREC REPLACING CPY-TEXT BY MY-TEXT
+                             ==VALUE 7== BY ==VALUE 9==.
+       PROCEDURE DIVISION.
+           MOVE "OK" TO MY-TEXT.
+           DISPLAY MY-TEXT CPY-NUM.
+           STOP RUN.

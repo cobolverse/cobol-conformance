@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. N01-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9(18) VALUE 123456789012345678.
+       01 B PIC S9(3)V9(2) VALUE -1.25.
+       PROCEDURE DIVISION.
+           ADD 1 TO A.
+           SUBTRACT 1 FROM B.
+           DISPLAY A.
+           IF B = -2.25 DISPLAY "-2.25".
+           STOP RUN.

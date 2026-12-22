@@ -1,0 +1,15 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. O05-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 D PIC 9(5).
+       01 W PIC 9.
+       01 T PIC 9(8).
+       PROCEDURE DIVISION.
+           ACCEPT D FROM DAY.
+           ACCEPT W FROM DAY-OF-WEEK.
+           ACCEPT T FROM TIME.
+           IF D > 26000 AND D < 99367 DISPLAY "DAY".
+           IF W > 0 AND W < 8 DISPLAY "WEEKDAY".
+           IF T < 24000000 DISPLAY "TIME".
+           STOP RUN.

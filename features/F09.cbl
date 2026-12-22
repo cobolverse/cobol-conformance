@@ -1,0 +1,25 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. F09-PROBE.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT F1 ASSIGN TO "missing.dat"
+               ORGANIZATION IS LINE SEQUENTIAL FILE STATUS IS FS.
+       DATA DIVISION.
+       FILE SECTION.
+       FD F1.
+       01 R1 PIC X(5).
+       WORKING-STORAGE SECTION.
+       01 FS PIC XX.
+       PROCEDURE DIVISION.
+           OPEN INPUT F1.
+           DISPLAY FS.
+           OPEN OUTPUT F1. DISPLAY FS.
+           WRITE R1 FROM "HELLO". CLOSE F1.
+           OPEN INPUT F1.
+           READ F1 AT END CONTINUE END-READ.
+           DISPLAY FS.
+           READ F1 AT END CONTINUE END-READ.
+           DISPLAY FS.
+           CLOSE F1.
+           STOP RUN.

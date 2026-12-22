@@ -1,0 +1,13 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C05-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9 VALUE 1.
+       01 B PIC X VALUE "Y".
+       PROCEDURE DIVISION.
+           EVALUATE A ALSO B
+               WHEN 1 ALSO "N" DISPLAY "ONE-N"
+               WHEN 1 ALSO ANY DISPLAY "ONE-ANY"
+               WHEN OTHER DISPLAY "OTHER"
+           END-EVALUATE.
+           STOP RUN.

@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. O01-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC X(3) VALUE "AB".
+       01 N PIC 9(3)V99 VALUE 1.5.
+       PROCEDURE DIVISION.
+           DISPLAY "A=" A "|" 42 "|" N.
+           DISPLAY SPACE "X".
+           STOP RUN.

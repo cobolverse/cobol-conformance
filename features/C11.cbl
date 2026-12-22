@@ -1,0 +1,13 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C11-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 I PIC 9.
+       01 J PIC 9.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           PERFORM SHOW VARYING I FROM 1 BY 1 UNTIL I > 2
+               AFTER J FROM I BY 1 UNTIL J > 3.
+           STOP RUN.
+       SHOW.
+           DISPLAY I J.

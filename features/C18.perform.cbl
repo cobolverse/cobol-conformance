@@ -1,0 +1,13 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C18-PERFORM.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 I PIC 9.
+       PROCEDURE DIVISION.
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5
+               IF I = 2 EXIT PERFORM CYCLE END-IF
+               IF I = 4 EXIT PERFORM END-IF
+               DISPLAY I
+           END-PERFORM.
+           DISPLAY "AT " I.
+           STOP RUN.

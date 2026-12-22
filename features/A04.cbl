@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. A04-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9(3) VALUE 100.
+       01 B PIC 9(3)V9 VALUE 10.
+       PROCEDURE DIVISION.
+           DIVIDE 4 INTO A.
+           DIVIDE 4 INTO B.
+           DISPLAY A " " B.
+           STOP RUN.

@@ -1,0 +1,14 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. T06-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 S PIC X(7) VALUE "XX,A,BC".
+       01 P1 PIC X(2).
+       01 P2 PIC X(2).
+       01 P PIC 99 VALUE 4.
+       01 N PIC 99 VALUE 1.
+       PROCEDURE DIVISION.
+           UNSTRING S DELIMITED BY "," INTO P1 P2
+               WITH POINTER P TALLYING IN N.
+           DISPLAY "[" P1 "][" P2 "] " P " " N.
+           STOP RUN.
