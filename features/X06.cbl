@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. X06-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 REC.
+          05 QTY PIC 99 VALUE 7.
+          05 ITEM PIC X(4) VALUE "NUT".
+       01 J PIC X(60).
+       PROCEDURE DIVISION.
+           JSON GENERATE J FROM REC.
+           DISPLAY J.
+           STOP RUN.

@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C13-ITEM.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 9 VALUE 2.
+       PROCEDURE DIVISION.
+           PERFORM N TIMES
+               ADD 3 TO N
+           END-PERFORM.
+           DISPLAY N.
+           STOP RUN.

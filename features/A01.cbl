@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. A01-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9(3) VALUE 10.
+       PROCEDURE DIVISION.
+           ADD 1 2 3 TO A.
+           DISPLAY A.
+           SUBTRACT 1 5 FROM A.
+           DISPLAY A.
+           STOP RUN.

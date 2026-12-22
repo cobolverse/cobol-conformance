@@ -1,0 +1,14 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. M16-SWITCH.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SPECIAL-NAMES.
+           UPSI-0 IS SW-ZERO
+               ON STATUS IS SW-ON
+               OFF STATUS IS SW-OFF.
+       PROCEDURE DIVISION.
+           SET SW-ZERO TO ON.
+           IF SW-ON DISPLAY "ON".
+           SET SW-ZERO TO OFF.
+           IF SW-OFF DISPLAY "OFF".
+           STOP RUN.

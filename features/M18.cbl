@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. M18-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 X PIC X(3) VALUE X"414243".
+       PROCEDURE DIVISION.
+           DISPLAY X.
+           MOVE X"5A5A" TO X.
+           IF X = X"5A5A20" DISPLAY X.
+           STOP RUN.

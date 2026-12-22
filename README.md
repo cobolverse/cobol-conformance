@@ -1,8 +1,13 @@
 # cobol-conformance
 
 **How much of the COBOL standard does your compiler actually implement?**
-A tiered conformance suite for COBOL compilers, run by one runner that
-produces a machine-readable score and a public compatibility matrix.
+The answer, for six compilers and 242 features, is the scoreboard:
+**<https://cobolverse.github.io/cobol-conformance/>**, rebuilt every night.
+
+There are two suites here. The **feature probes** (`features/`) feed the
+scoreboard: one tiny program per COBOL feature. The **tiers** (`tests/`) are
+slightly larger programs in order of difficulty, for a compiler that is just
+starting out.
 
 Unlike [cobol-in-the-wild](https://github.com/cobolverse/cobol-in-the-wild)
 (real-world programs, scored on how far a compiler gets) and
@@ -10,6 +15,39 @@ Unlike [cobol-in-the-wild](https://github.com/cobolverse/cobol-in-the-wild)
 output), this suite scores compilers **against the standard clause by clause**:
 each test names the COBOL feature it exercises, and a compiler passes a test
 only if it compiles *and* produces the expected result.
+
+## Feature probes
+
+```
+features/D12.cbl         the program, for one feature
+features/D12.out         what it must print
+features/D12.in          its standard input, if it reads any
+features/features.json   every probe's title, standard, and notes
+```
+
+The IDs come from an audit of the features real COBOL programs use, the same
+one [cobol2rust's `docs/AUDIT.md`](https://github.com/cobolverse/cobol2rust/blob/main/docs/AUDIT.md)
+tracks. Each compiler gets one of four verdicts per probe:
+
+| Verdict | Meaning |
+|---|---|
+| pass | printed exactly the expected output |
+| wrong | ran, printed something else, and gave no warning |
+| broken | crashed, or generated code that doesn't build |
+| refused | said it doesn't support the program |
+
+```sh
+python runner/features.py                     # every compiler it can find
+python runner/features.py -v D12              # one feature, with the output
+scripts/get-compilers.sh                      # fetch the compilers apt lacks
+
+python runner/features.py --json build/results.json     # and the page itself
+python runner/build_site.py build/results.json          # -> build/site
+```
+
+GnuCOBOL 3.2 and gcobol 16 come from `apt install gnucobol3 gcobol-16` on
+Ubuntu 26.04. `$COBC`, `$GCOBOL`, `$COBOL2RUST`, `$FERROBOL`, `$OUROBOL` and
+`$GNUCOBOL4_ROOT` point the runner at other builds.
 
 ## Tiers
 
@@ -40,6 +78,7 @@ tests/tier-3-procedural/010-compute-with-rounded/
 ## Running
 
 ```sh
+python runner/conform.py                              # every compiler it can find
 python runner/conform.py --compiler gnucobol          # compile+run every test
 python runner/conform.py --compiler cobol2rust        # via cobol2rust + rustc
 python runner/conform.py --compiler gnucobol --tier 3 # stop after tier 3
@@ -51,19 +90,19 @@ by the CI (and by `python runner/conform.py --matrix`).
 
 ## Adding a compiler backend
 
-Implement `run(prog_path, workdir) -> (exit_code, stdout)` in
-`runner/conform.py`. The two built-ins show the pattern: `cobc -x` for
-GnuCOBOL, `cobol2rust.py` + `rustc` for cobol2rust. ferrobol and gcobol
-backends are welcome — the runner only needs a way to turn `prog.cbl` into
-a run.
+Subclass `Backend` in `runner/backends.py` and add it to `BACKENDS`: how to
+find the compiler, how to build a program, how to run it. Both suites and the
+scoreboard then include it. To put it on the published page, install it in
+`.github/workflows/pages.yml` or `scripts/get-compilers.sh`.
 
 ## Status
 
-Early days: the suite seeds with the feature areas the org's own tools keep
+The tiers are early days: they seed with the feature areas the org's own tools keep
 finding bugs in (from crustsmith's feature audit and the ferrobol/cobol2rust
-issue trackers), then grows toward standard-clause coverage. See
+issue trackers), then grow toward standard-clause coverage. See
 [AGENTS.md](AGENTS.md) for how to extend it.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The fonts in `site/fonts/` are under the SIL Open
+Font License.

@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. D05-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 S PIC X VALUE "Y".
+          88 S-ON VALUE "Y" WHEN SET TO FALSE IS "N".
+       PROCEDURE DIVISION.
+           SET S-ON TO FALSE.
+           DISPLAY S.
+           SET S-ON TO TRUE.
+           DISPLAY S.
+           STOP RUN.

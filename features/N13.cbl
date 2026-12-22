@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. N13-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC N(3) USAGE NATIONAL.
+       01 B PIC N(5) USAGE NATIONAL.
+       PROCEDURE DIVISION.
+           MOVE N"ABC" TO A.
+           MOVE A TO B.
+           IF B = N"ABC  " DISPLAY "EQUAL".
+           IF A < N"ABD" DISPLAY "LESS".
+           STOP RUN.

@@ -1,0 +1,2 @@
+       01 OUTER-TEXT PIC X(5) VALUE "OUTER".
+           COPY PRBREC.

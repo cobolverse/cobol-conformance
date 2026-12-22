@@ -1,0 +1,17 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. B02-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 T.
+          05 E OCCURS 5 ASCENDING KEY IS K INDEXED BY IX.
+             10 K PIC 9(2).
+             10 V PIC X.
+       PROCEDURE DIVISION.
+           MOVE "10A20B30C40D50E" TO T.
+           SEARCH ALL E AT END DISPLAY "NONE"
+               WHEN K(IX) = 40 DISPLAY "FOUND " V(IX)
+           END-SEARCH.
+           SEARCH ALL E AT END DISPLAY "NONE"
+               WHEN K(IX) = 45 DISPLAY "WRONG"
+           END-SEARCH.
+           STOP RUN.

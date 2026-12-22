@@ -1,0 +1,25 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. F08-RELATIVE.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT F1 ASSIGN TO "probe.rel"
+               ORGANIZATION IS RELATIVE ACCESS MODE IS RANDOM
+               RELATIVE KEY IS RK.
+       DATA DIVISION.
+       FILE SECTION.
+       FD F1.
+       01 R1 PIC X(3).
+       WORKING-STORAGE SECTION.
+       01 RK PIC 9(3).
+       PROCEDURE DIVISION.
+           OPEN OUTPUT F1.
+           MOVE 5 TO RK. MOVE "FIV" TO R1. WRITE R1.
+           MOVE 2 TO RK. MOVE "TWO" TO R1. WRITE R1.
+           CLOSE F1.
+           OPEN INPUT F1.
+           MOVE 5 TO RK. READ F1. DISPLAY R1.
+           MOVE 3 TO RK.
+           READ F1 INVALID KEY DISPLAY "NO RECORD 3" END-READ.
+           CLOSE F1.
+           STOP RUN.

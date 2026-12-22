@@ -1,0 +1,16 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. P11-PROBE.
+       PROCEDURE DIVISION.
+           CALL "P11SUB".
+           CALL "P11ALT".
+           STOP RUN.
+       END PROGRAM P11-PROBE.
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. P11SUB.
+       PROCEDURE DIVISION.
+           DISPLAY "MAIN ENTRY".
+           GOBACK.
+           ENTRY "P11ALT".
+           DISPLAY "OTHER ENTRY".
+           GOBACK.
+       END PROGRAM P11SUB.

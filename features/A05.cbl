@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. A05-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9(3) VALUE 100.
+       01 C PIC 9(3)V99.
+       PROCEDURE DIVISION.
+           DIVIDE A BY 8 GIVING C.
+           DISPLAY C.
+           DIVIDE 3 INTO A GIVING C.
+           DISPLAY C.
+           STOP RUN.

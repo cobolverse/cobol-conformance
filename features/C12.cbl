@@ -1,0 +1,18 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C12-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 9 VALUE 5.
+       PROCEDURE DIVISION.
+           PERFORM WITH TEST BEFORE UNTIL N = 5
+               DISPLAY "BEFORE"
+           END-PERFORM.
+           PERFORM WITH TEST AFTER UNTIL N > 5
+               DISPLAY "AFTER"
+               ADD 1 TO N
+           END-PERFORM.
+           PERFORM WITH TEST AFTER VARYING N FROM 1 BY 1 UNTIL N = 2
+               CONTINUE
+           END-PERFORM.
+           DISPLAY N.
+           STOP RUN.

@@ -1,0 +1,7 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. P12-PROBE.
+       PROCEDURE DIVISION.
+           DISPLAY "BEFORE".
+       FIRST-PARA.
+           DISPLAY "INSIDE".
+           STOP RUN.

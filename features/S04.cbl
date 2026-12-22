@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. S04-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 W-NAME PIC XX VALUE "XY".
+       PROCEDURE DIVISION.
+           MOVE "ZQ" TO W-
+      -    NAME.
+           DISPLAY W-NAME.
+           STOP RUN.

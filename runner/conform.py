@@ -7,10 +7,7 @@ exits 0 with stdout matching expect.txt.  Output is normalized the way
 cobdiff normalizes it: CRLF flattened, trailing whitespace on each line
 stripped, trailing blank lines dropped.
 
-Backends
-  gnucobol    cobc -x (tool found via $COBC, default "cobc")
-  cobol2rust  cobol2rust.py -> rustc (found via $COBOL2RUST or ../cobol2rust/,
-              rustc via $RUSTC)
+The compilers are in runner/backends.py.
 
     python runner/conform.py --compiler gnucobol
     python runner/conform.py --compiler gnucobol --compiler cobol2rust --matrix
@@ -25,16 +22,15 @@ import argparse
 import datetime
 import json
 import os
-import shutil
-import subprocess
 import sys
 import tempfile
+
+from backends import BACKENDS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TESTS_DIR = os.path.join(ROOT, "tests")
 RESULTS_DIR = os.path.join(ROOT, "results")
-TIMEOUT = 60
 
 
 def norm_output(text):
@@ -62,94 +58,6 @@ def discover():
                 meta = json.load(f)
             tests.append({"dir": d, "name": name, "meta": meta, "tier": meta.get("tier", 0)})
     return tests
-
-
-class Backend:
-    name = "?"
-
-    def available(self):
-        return True, ""
-
-    def build_and_run(self, src, workdir):
-        """Return (compile_rc, run_rc, stdout, stderr). compile_rc != 0 means
-        the program does not build; that is a fail, not a setup error."""
-        raise NotImplementedError
-
-
-class GnuCOBOL(Backend):
-    name = "gnucobol"
-
-    def available(self):
-        cobc = os.environ.get("COBC", "cobc")
-        if shutil.which(cobc):
-            return True, ""
-        return False, "cobc not found (set $COBC or install GnuCOBOL)"
-
-    def build_and_run(self, src, workdir):
-        cobc = os.environ.get("COBC", "cobc")
-        exe = os.path.join(workdir, "prog" + (".exe" if os.name == "nt" else ""))
-        try:
-            b = subprocess.run([cobc, "-x", "-o", exe, src], cwd=workdir,
-                               capture_output=True, text=True, timeout=TIMEOUT)
-        except subprocess.TimeoutExpired:
-            return 124, None, "", "compile timeout"
-        if b.returncode != 0:
-            return b.returncode, None, "", (b.stderr or b.stdout or "")[-2000:]
-        try:
-            r = subprocess.run([exe], cwd=workdir, capture_output=True,
-                               text=True, timeout=TIMEOUT)
-        except subprocess.TimeoutExpired:
-            return 0, 124, "", "run timeout"
-        return 0, r.returncode, r.stdout, (r.stderr or "")[-2000:]
-
-
-class Cobol2Rust(Backend):
-    name = "cobol2rust"
-
-    def _find(self):
-        c2r = os.environ.get("COBOL2RUST")
-        if not c2r:
-            c2r = os.path.join(ROOT, "..", "cobol2rust", "cobol2rust.py")
-            if not os.path.isfile(c2r):
-                c2r = shutil.which("cobol2rust.py")
-        rustc = os.environ.get("RUSTC", "rustc")
-        if not shutil.which(rustc):
-            return None, None, "rustc not found (set $RUSTC)"
-        if not c2r or not os.path.isfile(c2r):
-            return None, None, "cobol2rust.py not found (set $COBOL2RUST or clone ../cobol2rust)"
-        return c2r, rustc, ""
-
-    def available(self):
-        _, _, err = self._find()
-        return (not err), err
-
-    def build_and_run(self, src, workdir):
-        c2r, rustc, _ = self._find()
-        rs = os.path.join(workdir, "prog.rs")
-        exe = os.path.join(workdir, "prog" + (".exe" if os.name == "nt" else ""))
-        try:
-            b = subprocess.run([sys.executable, c2r, src, "-o", rs], cwd=workdir,
-                               capture_output=True, text=True, timeout=TIMEOUT)
-        except subprocess.TimeoutExpired:
-            return 124, None, "", "cobol2rust timeout"
-        if b.returncode != 0:
-            return b.returncode, None, "", (b.stderr or b.stdout or "")[-2000:]
-        try:
-            r = subprocess.run([rustc, "-O", rs, "-o", exe], cwd=workdir,
-                               capture_output=True, text=True, timeout=TIMEOUT)
-        except subprocess.TimeoutExpired:
-            return 0, 124, "", "rustc timeout"
-        if r.returncode != 0:
-            return 0, r.returncode, "", ("rustc rejected the generated Rust:\n" + (r.stderr or ""))[-2000:]
-        try:
-            p = subprocess.run([exe], cwd=workdir, capture_output=True,
-                               text=True, timeout=TIMEOUT)
-        except subprocess.TimeoutExpired:
-            return 0, 124, "", "run timeout"
-        return 0, 0, p.stdout, (p.stderr or "")[-2000:]
-
-
-BACKENDS = {"gnucobol": GnuCOBOL, "cobol2rust": Cobol2Rust}
 
 
 def run_suite(backend, tests, verbose=False):
@@ -271,7 +179,10 @@ def main(argv=None):
         print("no tests found under tests/", file=sys.stderr)
         return 2
 
-    compilers = args.compiler or list(BACKENDS)
+    compilers = args.compiler or [n for n, c in BACKENDS.items() if c().available()[0]]
+    if not compilers:
+        print("no compiler found; see --list-compilers", file=sys.stderr)
+        return 2
     setup_err = False
     for name in compilers:
         cls = BACKENDS.get(name)

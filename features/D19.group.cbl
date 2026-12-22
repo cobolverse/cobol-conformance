@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. D19-GROUP.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 G VALUE "ABCDE".
+          05 G1 PIC X(3).
+          05 G2 PIC X(2).
+       PROCEDURE DIVISION.
+           DISPLAY G1 "," G2.
+           STOP RUN.

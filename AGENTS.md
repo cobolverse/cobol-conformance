@@ -6,7 +6,7 @@ everything here:
 1. **GnuCOBOL is the reference.** The CI runs the suite with `--strict`
    against GnuCOBOL: if a test fails there, the *test* is wrong, not the
    compiler. Fix the test (or its `expect.txt`) before anything else.
-2. **Other compilers' failures are data.** cobol2rust (and future backends)
+2. **Other compilers' failures are data.** cobol2rust and the rest
    run non-strict; a red cell in the matrix is a finding, not a broken CI.
 
 ## Layout
@@ -16,7 +16,15 @@ tests/tier-N-name/NNN-slug/
     prog.cbl      the test program (fixed format, <= 72 columns)
     expect.txt    exact expected stdout (trailing ws is stripped both sides)
     meta.json     {id, tier, feature, notes}
-runner/conform.py  the runner (backends: gnucobol, cobol2rust)
+features/          one probe per COBOL feature: ID.cbl, ID.out, maybe ID.in
+    features.json  their titles, standards and notes, in page order
+    copy/          copybooks the probes COPY
+runner/backends.py    the compilers: find, build, run
+runner/conform.py     runs tests/
+runner/features.py    runs features/ (--strict is what CI runs)
+runner/build_site.py  results -> build/site, the public scoreboard
+site/                 the page's template, style and script
+scripts/get-compilers.sh  builds the compilers apt lacks, into deps/
 results/           generated: <compiler>.json + matrix.md (gitignored except matrix)
 ```
 
@@ -37,17 +45,32 @@ results/           generated: <compiler>.json + matrix.md (gitignored except mat
 5. Run `python runner/conform.py --compiler gnucobol --strict` locally (or
    let CI do it) before pushing.
 
+## Adding a feature probe
+
+1. `features/ID.cbl`, fixed format, at most 72 columns, `PROGRAM-ID` unique.
+   Use the audit's ID; a second form of a feature is `ID.word`.
+2. **One feature per probe.** Everything else in it should be plain enough
+   that a miss can only mean that feature. MOVE to a `PIC X` item before
+   DISPLAY rather than displaying signed or edited numbers.
+3. Write `ID.out` by hand from the standard, *then* run it. If GnuCOBOL
+   differs, find out which of you is wrong. If GnuCOBOL is, keep the right
+   output and say why in `reference_misses`.
+4. Avoid what the standard leaves to the implementor. If compilers can
+   legitimately differ, it isn't a probe.
+5. Add it to `features.json`: `since` is the standard that introduced it
+   (`85`, `2002`, `2014`, `2023`), `vendor`, or `removed`.
+6. `python runner/features.py -v ID`, then `--strict`.
+
 ## Adding a backend
 
-Subclass `Backend` in `runner/conform.py`: `available()` returns
-`(ok, error-message)`; `build_and_run(src, workdir)` returns
-`(compile_rc, run_rc, stdout, stderr)` where `compile_rc != 0` means "does
-not build" (a fail, not a setup error). Register it in `BACKENDS`, add a CI
-job that mirrors `conformance-cobol2rust`, and mention it in the README.
-Candidates from the org: ferrobol, cobasm, gcobol (via container).
+Subclass `Backend` in `runner/backends.py` (its docstring has the interface),
+register it in `BACKENDS`, and have `scripts/get-compilers.sh` or
+`.github/workflows/pages.yml` install it. `build()` must tell a refusal
+(`rejected`) from a crash or bad generated code (`broken`).
 
-## Matrix policy
+## Published results
 
-`results/matrix.md` is the public scorecard. Regenerate with `--matrix`;
-commit it when it changes meaningfully (new compiler, new tier, a real
-fix). Never hand-edit cells.
+The scoreboard at <https://cobolverse.github.io/cobol-conformance/> is the
+public scorecard. It is built from a fresh run every time; no result on it is
+typed in. `results/matrix.md` is the tier suite's summary, from
+`conform.py --matrix`. Never hand-edit either.

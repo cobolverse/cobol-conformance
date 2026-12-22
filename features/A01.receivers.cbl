@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. A01-RECEIVERS.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9(3) VALUE 10.
+       01 B PIC 9(3) VALUE 20.
+       PROCEDURE DIVISION.
+           ADD 5 TO A B.
+           SUBTRACT 1 FROM A B.
+           DISPLAY A " " B.
+           STOP RUN.

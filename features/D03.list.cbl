@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. D03-LIST.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 S PIC X VALUE "B".
+          88 S-ON VALUES ARE "A" "B".
+       PROCEDURE DIVISION.
+           IF S-ON DISPLAY "ON" ELSE DISPLAY "NOT ON".
+           MOVE "C" TO S.
+           IF S-ON DISPLAY "ON" ELSE DISPLAY "NOT ON".
+           STOP RUN.

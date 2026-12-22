@@ -1,0 +1,24 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. F16-EOP.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT F1 ASSIGN TO "probe.txt"
+               ORGANIZATION IS SEQUENTIAL.
+       DATA DIVISION.
+       FILE SECTION.
+       FD F1 LINAGE IS 5 LINES WITH FOOTING AT 4.
+       01 R1 PIC X(5).
+       WORKING-STORAGE SECTION.
+       01 I PIC 9.
+       PROCEDURE DIVISION.
+           OPEN OUTPUT F1.
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+               MOVE "LINE" TO R1
+               WRITE R1 BEFORE ADVANCING 1 LINE
+                   AT END-OF-PAGE DISPLAY "FOOTING AFTER " I
+                   NOT AT END-OF-PAGE DISPLAY "WROTE " I
+               END-WRITE
+           END-PERFORM.
+           CLOSE F1.
+           STOP RUN.

@@ -1,0 +1,24 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. F26-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 FN PIC X(10) VALUE "./bytes.d ".
+       01 H PIC X(4) COMP-X.
+       01 ACC PIC X COMP-X VALUE 2.
+       01 ZB PIC X COMP-X VALUE 0.
+       01 OFS PIC X(8) COMP-X VALUE 0.
+       01 CNT PIC X(4) COMP-X VALUE 5.
+       01 BUF PIC X(5) VALUE "BYTES".
+       PROCEDURE DIVISION.
+           CALL "CBL_CREATE_FILE" USING FN ACC ZB ZB H.
+           CALL "CBL_WRITE_FILE" USING H OFS CNT ZB BUF.
+           CALL "CBL_CLOSE_FILE" USING H.
+           MOVE 1 TO ACC.
+           MOVE SPACES TO BUF.
+           CALL "CBL_OPEN_FILE" USING FN ACC ZB ZB H.
+           MOVE 2 TO OFS.
+           MOVE 3 TO CNT.
+           CALL "CBL_READ_FILE" USING H OFS CNT ZB BUF.
+           CALL "CBL_CLOSE_FILE" USING H.
+           DISPLAY "[" BUF "]".
+           STOP RUN.

@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C03-THRU.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9 VALUE 5.
+       PROCEDURE DIVISION.
+           EVALUATE A
+               WHEN 1 THRU 4 DISPLAY "LOW"
+               WHEN 5 THRU 9 DISPLAY "HIGH"
+           END-EVALUATE.
+           STOP RUN.

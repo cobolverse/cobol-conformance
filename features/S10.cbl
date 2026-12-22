@@ -1,0 +1,10 @@
+       >>DEFINE FLAVOR AS 2
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. S10-PROBE.
+       PROCEDURE DIVISION.
+       >>IF FLAVOR = 2
+           DISPLAY "FLAVOR TWO".
+       >>ELSE
+           DISPLAY "SOME OTHER FLAVOR".
+       >>END-IF
+           STOP RUN.

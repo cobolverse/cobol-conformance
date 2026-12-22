@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. R02-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC X(12).
+       01 N PIC 9(3).
+       PROCEDURE DIVISION.
+           MOVE LENGTH OF A TO N.
+           DISPLAY N.
+           STOP RUN.

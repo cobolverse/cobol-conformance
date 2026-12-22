@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. N09-COMP5.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9(4) COMP-5 VALUE 9999.
+       01 E PIC 9(6).
+       PROCEDURE DIVISION.
+           ADD 50001 TO A.
+           MOVE A TO E.
+           DISPLAY E.
+           STOP RUN.

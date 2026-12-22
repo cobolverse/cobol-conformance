@@ -1,0 +1,6 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C20-GOBACK.
+       PROCEDURE DIVISION.
+           DISPLAY "A".
+           GOBACK.
+           DISPLAY "B".

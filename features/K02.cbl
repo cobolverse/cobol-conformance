@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. K02-PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9 VALUE 1.
+       01 B PIC 9 VALUE 2.
+       PROCEDURE DIVISION.
+           IF A = 1 OR B = 1 AND B = 3 DISPLAY "AND FIRST".
+           IF (A = 1 OR B = 1) AND B = 3 DISPLAY "WRONG".
+           IF NOT (A = 2 OR B = 1) DISPLAY "NEITHER".
+           STOP RUN.

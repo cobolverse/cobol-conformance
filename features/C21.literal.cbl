@@ -1,0 +1,6 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. C21-LITERAL.
+       PROCEDURE DIVISION.
+           STOP "PAUSED".
+           DISPLAY "RESUMED".
+           STOP RUN.
