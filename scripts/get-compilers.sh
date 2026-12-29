@@ -4,7 +4,8 @@
 #   scripts/get-compilers.sh              # all of them
 #   scripts/get-compilers.sh ferrobol     # or only the ones you name
 #
-#   cobol2rust, ferrobol, ourobol   the newest commit on main
+#   cobol2rust, ferrobol, ourobol,
+#   cobasm                          the newest commit on main
 #   gnucobol4                       Debian's snapshot, unpacked, because it
 #                                   can't be installed next to gnucobol3
 #
@@ -39,6 +40,10 @@ get_ourobol() {
   make -C deps/ourobol
 }
 
+get_cobasm() {
+  checkout cobasm
+}
+
 get_gnucobol4() {
   local debs
   debs=$(mktemp -d)
@@ -51,7 +56,7 @@ get_gnucobol4() {
 }
 
 if [ $# -eq 0 ]; then
-  set -- gnucobol4 cobol2rust ferrobol ourobol
+  set -- gnucobol4 cobol2rust ferrobol ourobol cobasm
 fi
 for name in "$@"; do
   if ! declare -F "get_$name" >/dev/null; then

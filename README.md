@@ -1,7 +1,7 @@
 # cobol-conformance
 
 **How much of the COBOL standard does your compiler actually implement?**
-The answer, for six compilers and 242 features, is the scoreboard:
+The answer, for seven compilers and 242 features, is the scoreboard:
 **<https://cobolverse.github.io/cobol-conformance/>**, rebuilt every night.
 
 There are two suites here. The **feature probes** (`features/`) feed the
@@ -46,8 +46,8 @@ python runner/build_site.py build/results.json          # -> build/site
 ```
 
 GnuCOBOL 3.2 and gcobol 16 come from `apt install gnucobol3 gcobol-16` on
-Ubuntu 26.04. `$COBC`, `$GCOBOL`, `$COBOL2RUST`, `$FERROBOL`, `$OUROBOL` and
-`$GNUCOBOL4_ROOT` point the runner at other builds.
+Ubuntu 26.04. `$COBC`, `$GCOBOL`, `$COBOL2RUST`, `$FERROBOL`, `$OUROBOL`,
+`$COBASM` and `$GNUCOBOL4_ROOT` point the runner at other builds.
 
 ## Tiers
 

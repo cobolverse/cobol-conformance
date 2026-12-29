@@ -255,5 +255,28 @@ class Ourobol(Backend):
                                  workdir, "broken")
 
 
+class Cobasm(Backend):
+    name, title = "cobasm", "cobasm"
+    url = "https://github.com/cobolverse/cobasm"
+    about = "COBOL to x86-64 assembly. A static program, without a C library."
+
+    def __init__(self):
+        self.py = sibling("COBASM", "cobasm", "cobasm.py")
+
+    def available(self):
+        if not (shutil.which("as") and shutil.which("ld")):
+            return False, "as and ld not found (install binutils)"
+        if not self.py:
+            return False, "cobasm.py not found (set $COBASM or clone ../cobasm)"
+        return True, ""
+
+    def version(self):
+        return git_version(self.py)
+
+    def build(self, src, workdir):
+        return self.compile_step([sys.executable, self.py, src, "-o", "prog"], workdir)
+
+
 BACKENDS = {b.name: b for b in
-            (GnuCOBOL, GnuCOBOL4, Gcobol, Cobol2Rust, Ferrobol, Ourobol)}
+            (GnuCOBOL, GnuCOBOL4, Gcobol, Cobol2Rust, Ferrobol, Ourobol,
+             Cobasm)}
